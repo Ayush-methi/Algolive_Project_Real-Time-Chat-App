@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Chat App - Mimic WhatsApp Web</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="task-5.css">
+  
+
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 font-sans antialiased">
+  <!-- Authentication Section -->
+  <div id="auth-section" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blue-500 to-purple-600">
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md transform transition-transform duration-300 hover:scale-105">
+      <div class="text-center mb-6">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c222bdaf-e2d2-4bd0-9061-a472b10bd245.png" alt="Stylized chat bubble icon with gradient blue to purple background, representing instant messaging app logo" class="w-20 h-20 mx-auto rounded-full shadow-lg mb-4" />
+        <h2 class="text-3xl font-bold text-gray-800">Welcome to ChatApp</h2>
+        <p class="text-gray-600 mt-2">User-friendly real-time messaging</p>
+      </div>
+      <input id="username-input" type="text" placeholder="Enter your username" class="w-full p-4 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200">
+      <input id="password-input" type="password" placeholder="Password (demo only)" class="w-full p-4 border border-gray-300 rounded-lg mb-6 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200">
+      <button id="login-btn" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 rounded-lg hover:from-blue-600 hover:to-purple-700 transition duration-200 font-semibold">Join the Conversation</button>
+      <p class="text-xs text-gray-500 text-center mt-4">This is a demo app. No real authentication required.</p>
+    </div>
+  </div>
+
+  <!-- Chat Application Section -->
+  <div id="chat-section" class="hidden min-h-screen flex flex-col bg-gray-50">
+    <!-- App Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4 shadow-lg">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/16c2fa0a-f109-44f5-bc23-86c474dcd0e9.png" alt="Small chat icon with blue gradient, symbolizing real-time messaging" class="w-10 h-10 rounded-full" />
+          <div>
+            <h1 class="text-xl font-bold">ChatApp</h1>
+            <span id="status-indicator" class="text-sm">Online</span>
+          </div>
+        </div>
+        <div class="flex space-x-2">
+          <button id="new-chat-btn" class="bg-white bg-opacity-10 px-3 py-2 rounded-full hover:bg-opacity-20 transition duration-200" aria-label="Start new chat">
+            <span class="text-lg">+</span>
+          </button>
+          <button id="settings-btn" class="bg-white bg-opacity-10 px-3 py-2 rounded-full hover:bg-opacity-20 transition duration-200" aria-label="Settings">
+            <span class="text-lg">⚙️</span>
+          </button>
+          <button id="logout-btn" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-full transition duration-200 font-semibold">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-1 overflow-hidden">
+      <!-- Sidebar for Conversations -->
+      <div class="w-80 bg-white border-r border-gray-200 shadow-sm">
+        <div class="p-4 bg-gray-100">
+          <input id="search-input" type="text" placeholder="Search chats..." class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200">
+        </div>
+        <div id="conversations-list" class="overflow-y-auto max-h-screen">
+          <!-- Rooms -->
+          <div class="p-3 border-b border-gray-200">
+            <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Chat Rooms</h3>
+            <ul>
+              <li class="conversation-item p-3 rounded-lg cursor-pointer hover:bg-blue-50 transition duration-200 border-l-4 border-blue-500 active-chat" data-type="room" data-id="general" data-name="General">
+                <div class="flex items-center">
+                  <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/55816774-7d13-4be8-a9c3-67fa727b4d35.png" alt="Group of people icon for general chat room, illustrating diverse users communicating" class="w-10 h-10 rounded-full mr-3" />
+                  <div>
+                    <div class="font-semibold">General</div>
+                    <div class="text-sm text-gray-500 truncate">Welcome to the main room</div>
+                  </div>
+                </div>
+              </li>
+              <li class="conversation-item p-3 rounded-lg cursor-pointer hover:bg-blue-50 transition duration-200" data-type="room" data-id="random" data-name="Random">
+                <div class="flex items-center">
+                  <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/007b8839-bbe2-4920-8f76-4efcd9acb477.png" alt="Dice icon representing random chat room, colorful and playful design" class="w-10 h-10 rounded-full mr-3" />
+                  <div>
+                    <div class="font-semibold">Random</div>
+                    <div class="text-sm text-gray-500 truncate">Talk about anything</div>
+                  </div>
+                </div>
+              </li>
+              <li class="conversation-item p-3 rounded-lg cursor-pointer hover:bg-blue-50 transition duration-200" data-type="room" data-id="tech" data-name="Tech Talk">
+                <div class="flex items-center">
+                  <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/699e170f-5915-46d8-b6e6-8b6a1bd51f32.png" alt="Laptop computer icon for tech chat room, modern tech-themed illustration" class="w-10 h-10 rounded-full mr-3" />
+                  <div>
+                    <div class="font-semibold">Tech Talk</div>
+                    <div class="text-sm text-gray-500 truncate">Coding and more</div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <!-- Direct Messages -->
+          <div class="p-3">
+            <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Direct Messages</h3>
+            <ul>
+              <li class="conversation-item p-3 rounded-lg cursor-pointer hover:bg-blue-50 transition duration-200" data-type="dm" data-id="alice" data-name="Alice">
+                <div class="flex items-center">
+                  <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6244649f-abec-4d16-aedc-dee7ad27161f.png" alt="User avatar for Alice, stylized with purple background and white letter A" class="w-10 h-10 rounded-full mr-3 object-cover" />
+                  <div>
+                    <div class="font-semibold">Alice</div>
+                    <div class="text-sm text-gray-500 truncate">Hey! How's it going?</div>
+                  </div>
+                  <span class="ml-auto bg-green-500 text-white text-xs px-2 py-1 rounded-full">Online</span>
+                </div>
+              </li>
+              <li class="conversation-item p-3 rounded-lg cursor-pointer hover:bg-blue-50 transition duration-200" data-type="dm" data-id="bob" data-name="Bob">
+                <div class="flex items-center">
+                  <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bb2702c3-454e-48b9-9566-b5ff2d7808ae.png" alt="User avatar for Bob, blue background with white letter B, depicting active status" class="w-10 h-10 rounded-full mr-3 object-cover" />
+                  <div>
+                    <div class="font-semibold">Bob</div>
+                    <div class="text-sm text-gray-500 truncate">Thanks for the help!</div>
+                  </div>
+                  <span class="ml-auto bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">Away</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Chat Area -->
+      <div class="flex-1 flex flex-col">
+        <!-- Chat Header -->
+        <div class="bg-white p-4 border-b border-gray-200 shadow-sm flex items-center justify-between">
+          <div class="flex items-center">
+            <h2 id="current-conversation" class="text-xl font-semibold text-gray-800">General</h2>
+            <div id="conversation-status" class="ml-4 text-sm text-gray-500">3 participants</div>
+          </div>
+          <div class="flex space-x-2">
+            <button id="call-btn" class="text-gray-500 hover:text-blue-500 p-2 rounded-full transition duration-200" aria-label="Start call">
+              <span class="text-lg">📞</span>
+            </button>
+            <button id="video-btn" class="text-gray-500 hover:text-blue-500 p-2 rounded-full transition duration-200" aria-label="Start video call">
+              <span class="text-lg">📹</span>
+            </button>
+            <button id="info-btn" class="text-gray-500 hover:text-blue-500 p-2 rounded-full transition duration-200" aria-label="More info">
+              <span class="text-lg">ℹ️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gradient-to-b from-gray-50 to-white"></div>
+
+        <!-- Typing Indicator -->
+        <div id="typing-indicator" class="p-3 text-sm text-gray-500 italic bg-gray-100 border-t border-gray-200 hidden">
+          <div class="flex items-center space-x-2">
+            <div class="typing-pulse flex space-x-1">
+              <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+              <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+              <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+            </div>
+            <span id="typing-users"></span>
+          </div>
+        </div>
+
+        <!-- Message Input Area -->
+        <div class="bg-white p-4 border-t border-gray-200 flex items-center space-x-3">
+          <button id="attach-btn" class="text-gray-500 hover:text-blue-500 p-2 rounded-full transition duration-200" aria-label="Attach file">
+            <span class="text-lg">📎</span>
+          </button>
+          <input id="message-input" type="text" placeholder="Type a message..." class="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 resize-none">
+          <button id="emoji-btn" class="text-gray-500 hover:text-blue-500 p-2 rounded-full transition duration-200" aria-label="Add emoji">
+            <span class="text-lg">😊</span>
+          </button>
+          <button id="send-btn" class="bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-full transition duration-200 shadow-lg transform hover:scale-105">
+            <span class="text-lg">➤</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="task-5.js"></script>
+
+</body>
+</html>

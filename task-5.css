@@ -1,0 +1,31 @@
+
+ /* Custom animations for typing indicator */
+@keyframes pulse {
+   0%, 100% { opacity: 1; }
+   50% { opacity: 0.5; }
+}
+.typing-pulse {
+   animation: pulse 1s infinite;
+}
+ /* Custom scrollbar */
+#messages::-webkit-scrollbar {
+   width: 6px;
+}
+#messages::-webkit-scrollbar-track {
+   background: #f1f1f1;
+}
+#messages::-webkit-scrollbar-thumb {
+   background: #c1c1c1;
+   border-radius: 3px;
+}
+ /* Message bubbles */
+.message-own {
+   background: #dcf8c6;
+   margin-left: auto;
+   margin-right: 1rem;
+}
+.message-other {
+   background: #fff;
+   margin-right: auto;
+   margin-left: 1rem;
+}
